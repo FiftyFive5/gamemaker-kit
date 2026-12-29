@@ -2,6 +2,8 @@
 
 A Claude plugin for making games in GameMaker.
 
+Made by **Arda** ([@FiftyFive5](https://github.com/FiftyFive5)), built with Claude.
+
 AI agents write GML well enough, but they break GameMaker projects in a predictable way: they write `.yy` files
 from memory. The `.yy` format is undocumented and changes between IDE releases, so a template that worked for one
 version produces "project is later than this release", silently ignored events, or a project that will not open.
@@ -115,6 +117,11 @@ projects are not supported. `gm.py test` needs an installed GameMaker runtime an
 run on macOS, while the Windows path is written but not yet tested. Steam facts in `steam-release` were checked in
 October 2026; Valve's rules change, so the skill re-checks them when web search is available.
 
+## Author
+
+Created and maintained by Arda ([@FiftyFive5](https://github.com/FiftyFive5)). The tools and lessons here come from
+making real GameMaker games together with Claude.
+
 ## License
 
-MIT
+MIT © 2026 Arda
