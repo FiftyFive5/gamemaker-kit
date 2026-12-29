@@ -11,7 +11,7 @@
     {
       "name": "gamemaker-kit",
       "source": "./",
-      "description": "GameMaker (GML) toolkit: template-based asset scaffolding, automatic project checks, a GML reviewer, and guides for systems, game feel, local co-op, performance and Steam release."
+      "description": "GameMaker (GML) toolkit: template-based asset scaffolding, automatic project checks and play-tests, enemy hordes, a GML reviewer, and guides for systems, game feel, local co-op, performance and Steam release."
     }
   ]
 }

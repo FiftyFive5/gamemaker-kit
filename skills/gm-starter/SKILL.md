@@ -47,7 +47,7 @@ step; everything else is spawned from the text level.
 ## Individual systems
 
 ```bash
-python3 gm.py add-system <project> input juice save level camera fade
+python3 gm.py add-system <project> input juice save level camera fade horde
 ```
 
 | System | Adds | Wire-up the user (or Claude) must add |
@@ -58,6 +58,7 @@ python3 gm.py add-system <project> input juice save level camera fade
 | level | `scr_level` | `level_build_for_room()` in the controller's Room Start |
 | camera | `obj_camera` (+ juice, level) | in Room Start: create it if missing, then `with (obj_camera) camera_setup();` |
 | fade | `obj_fade`, `scr_transition` | `fade_to_room(rm_next)` |
+| horde | `scr_horde` | see the `gm-hordes` skill; not part of `starter` |
 
 After `add-system`, make those wire-up edits in the project's existing controller rather than adding a second
 controller.

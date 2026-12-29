@@ -11,9 +11,9 @@ metadata:
 
 # Writing GML that works the first time
 
-Claude cannot run GameMaker in its own environment, so the user is the compiler. Every round trip costs them a
-build. Prefer code that is obviously correct over clever code, check the traps below before handing code over,
-and say what to look for when they run it.
+Where GameMaker is installed on the machine Claude works on, check the code with `gm.py test --build-only` (see
+`gm-autotest`). Anywhere else the user is the compiler, and every round trip costs them a build. Prefer code
+that is obviously correct over clever code, check the traps below before handing code over, and say what to look for when they run it.
 
 ## Before writing
 

@@ -1,7 +1,7 @@
 {
   "name": "gamemaker-kit",
-  "version": "0.3.0",
-  "description": "A GameMaker (GML) toolkit: a playable two-player starter game in one command, text-based levels, drop-in systems, safe scaffolding that clones your project's own .yy format, project map, unused-asset cleanup, rename-everywhere, Aseprite import, localization, automatic project checks, a GML reviewer, and guides for game feel, co-op input, performance and Steam release.",
+  "version": "0.4.0",
+  "description": "A GameMaker (GML) toolkit: a playable two-player starter game in one command, text-based levels, drop-in systems, automatic play-tests with screenshots and FPS, flow-field hordes, safe scaffolding that clones your project's own .yy format, project map, unused-asset cleanup, rename-everywhere, Aseprite import, localization, automatic project checks, a GML reviewer, and guides for game feel, co-op input, top-down pixel art, performance and Steam release.",
   "author": {
     "name": "Arda",
     "url": "https://github.com/FiftyFive5"
@@ -9,6 +9,7 @@
   "license": "MIT",
   "keywords": [
     "aseprite",
+    "autotest",
     "co-op",
     "game-development",
     "game-feel",
@@ -16,8 +17,10 @@
     "gamemaker",
     "gml",
     "gms2",
+    "horde",
     "level-editor",
     "localization",
+    "pathfinding",
     "starter",
     "steam",
     "yy",

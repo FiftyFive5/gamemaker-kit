@@ -40,7 +40,8 @@ Collision:<object>, KeyPress:<key>, KeyRelease:<key>, Keyboard:<key>. `new-sprit
 layer images.
 
 More commands live in the same script — playable starter kit and drop-in systems (`gm-starter` skill),
-project map, unused assets, rename, Aseprite/folder import and localization (`gm-project-tools` skill).
+project map, unused assets, rename, Aseprite/folder import and localization (`gm-project-tools` skill),
+and play-testing the real game (`gm-autotest` skill).
 `python3 <skill>/scripts/gm.py -h` lists them all.
 
 When the script refuses, read its reason and follow it (usually: add one asset or event of that kind in the IDE

@@ -125,7 +125,11 @@ class YYFile:
 #   a dict is written over several lines when it sits shallower than dict_depth, a list when it
 #   sits shallower than list_depth; with list_items_multiline=False the elements of a list are
 #   always written on one line each.
+# NESTED is what current IDEs (2024+) write: list elements stay on one line, but a non-empty list or a
+#   numbered dictionary ("Channels":{"0":...}) inside such a line still opens up. Sprites and rooms need it.
+NESTED = "nested"
 STYLES = [(d, l, a) for d in (1, 2, 3, 4, 6, 99) for l in (1, 2, 3, 4, 6, 99) for a in (False, True)]
+STYLES.append((99, 99, NESTED))
 
 
 def _scalar(v):
@@ -144,7 +148,22 @@ def _inline(v):
     return _scalar(v)
 
 
+def _nested_inline(v, depth):
+    """One element of a list in the NESTED layout; depth is the indentation level it sits at."""
+    if not isinstance(v, (dict, list)) or not v:
+        return _inline(v)
+    pad, end = "  " * (depth + 1), "  " * depth
+    if isinstance(v, list):
+        return "[\n" + "".join("%s%s,\n" % (pad, _nested_inline(x, depth + 1)) for x in v) + end + "]"
+    if all(k.isdigit() for k in v):
+        return "{\n" + "".join("%s%s:%s,\n" % (pad, _scalar(k), _nested_inline(x, depth + 1))
+                               for k, x in v.items()) + end + "}"
+    return "{" + "".join("%s:%s," % (_scalar(k), _nested_inline(x, depth + 1)) for k, x in v.items()) + "}"
+
+
 def gm_dumps(v, style, depth=0, in_array=False):
+    if style[2] == NESTED and in_array:
+        return _nested_inline(v, depth)
     dict_depth, list_depth, items_multiline = style
     limit = dict_depth if isinstance(v, dict) else list_depth
     multiline = depth < limit and not (in_array and not items_multiline)
@@ -249,6 +268,8 @@ class Project:
                 loaded.append(f)
             except (Refused, ValueError, OSError):
                 continue
+            if prefer and prefer(f) == 0:      # cannot get better; big projects have hundreds of candidates
+                break
         if not loaded:
             raise Refused("none of this project's %ss can be reproduced exactly; edit by hand" % kind)
         if prefer:
@@ -848,7 +869,7 @@ def build_parser():
     # extension modules register their own subcommands
     handlers = {"info": cmd_info, "new-object": cmd_new_object, "add-event": cmd_add_event,
                 "new-script": cmd_new_script, "new-sprite": cmd_new_sprite}
-    for modname in ("gm_starter", "gm_import", "gm_refactor", "gm_map", "gm_lang"):
+    for modname in ("gm_starter", "gm_import", "gm_refactor", "gm_map", "gm_lang", "gm_test"):
         try:
             mod = __import__(modname)
         except ImportError as e:
@@ -858,7 +879,7 @@ def build_parser():
     return ap, handlers
 
 
-READ_ONLY = {"info", "map", "unused"}
+READ_ONLY = {"info", "map", "unused", "test"}
 
 
 def main(argv=None):

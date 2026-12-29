@@ -4,6 +4,12 @@ Go through it with the user; mark each item done, not applicable, or open.
 
 ## Game build
 - [ ] Release build uses the intended compiler (YYC if set up, otherwise VM) and has been played start to end.
+- [ ] The package was unzipped and started on a PC **without** development tools. Extensions with a native DLL often
+      need the Visual C++ runtime (`msvcp140.dll`, `vcruntime140.dll`, `vcruntime140_1.dll`). Without it the game can
+      hang before a window opens, and a developer's PC never shows this. In Steamworks App Admin, tick the Visual C++
+      redistributable under Installation > Redistributables, then publish the change.
+- [ ] `options.ini` and the file list of the package contain no local paths or user names, and no key files are
+      included by accident.
 - [ ] No debug keys, debug overlays, cheat shortcuts or `show_debug_message` spam left in.
 - [ ] Game options: correct game name, version number, icon, splash; Windows executable name.
 - [ ] Window: starts in a sensible mode, fullscreen toggle works (`window_set_fullscreen`), scales cleanly on
@@ -32,7 +38,7 @@ Go through it with the user; mark each item done, not applicable, or open.
       gameplay), short description that says what the player does.
 - [ ] Tags reflect the actual game (e.g. co-op, local co-op, pixel graphics, party, chaotic).
 - [ ] Supported languages, controller support flags, system requirements.
-- [ ] Mature content survey answered honestly.
+- [ ] Content survey answered honestly, including the questions on AI-generated art, music, voices and translation.
 
 ## Business
 - [ ] Steam Direct fee paid ≥ 30 days before release (first titles); tax and bank info verified.

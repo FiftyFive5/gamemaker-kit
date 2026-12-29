@@ -4,7 +4,8 @@ description: >
   This skill should be used when Claude builds a common game system in GameMaker: "add a state machine",
   "make the player move", "top-down movement", "platformer jump", "wall collision", "camera that follows the
   player", "save and load", "save file", "music and sound manager", "pause menu", "fade between rooms",
-  "room transition", "game manager object". It provides proven GML patterns to adapt to the project.
+  "room transition", "game manager object", "fullscreen crashes",
+  "sprite font", "Turkish characters are missing". It provides proven GML patterns to adapt to the project.
 metadata:
   version: "0.1.0"
 ---
@@ -27,6 +28,9 @@ project already has — extend the existing one.
 | Music, sound effects, volume settings | `references/world.md` → Audio |
 | Pause menu | `references/world.md` → Pause |
 | Fading between rooms | `references/world.md` → Room transitions |
+| Fullscreen that does not crash, window size | `references/display.md` → Fullscreen |
+| Pixel fonts with Turkish or other special letters | `references/display.md` → Sprite fonts |
+| Hundreds of enemies that share a path | the `gm-hordes` skill |
 
 ## Architecture defaults
 

@@ -32,6 +32,9 @@ or in one step (Claude Code 2.1.275+):
   or platformer prototype with a framing camera, pause, saves, and juice you can feel on the first button press.
 - **Levels as text** — draw rooms with `#`, `P`, `M`… in a script; no Room Editor needed.
 - **Project map** — one HTML page with every object, sprite thumbnail, event, room, script and unused asset.
+- **Automatic play-tests** — `gm.py test` builds a copy of your game, plays small scenarios in it, takes
+  screenshots, measures FPS and catches crashes, without touching your project or your real saves.
+- **Hordes** — flow-field pathfinding and crowd separation for hundreds of enemies, with breakable walls.
 - **Rename everywhere** — folders, `.yy` references, room instances, collision events and GML in one go.
 - **Aseprite import** — every animation tag becomes its own sprite with the right speed.
 - **Localization** — pull on-screen text into a CSV, translate, and switch language with `lang_set("tr")`.
@@ -49,6 +52,9 @@ or in one step (Claude Code 2.1.275+):
 | `gml-systems` | State machines, top-down and platformer movement, camera, save/load, audio, pause, room transitions |
 | `game-feel` | Screen shake, hit stop, squash and stretch, hit flash, particles, floating text, easing |
 | `local-coop-input` | Action-based input layer, shared keyboard, gamepad hot-plugging, rebinding, shared camera, split screen |
+| `gm-autotest` | Play-testing the real game from the command line: scenarios, screenshots, FPS, crash logs, recording footage |
+| `gm-hordes` | Hundreds of enemies: flow field, separation, breakable walls, keeping the frame rate |
+| `pixellab-topdown` | Consistent top-down pixel art with PixelLab: references, one sample first, quality gate, credit budget |
 | `gm-performance` | Debugger and profiler, the usual causes of lag and leaks, texture groups, YYC |
 | `steam-release` | Steamworks extension setup, achievements, Valve's timeline and fees, a full pre-release checklist |
 
@@ -70,6 +76,7 @@ python3 $S/gm.py import-aseprite MyGame/ monkey.json --prefix spr_monkey
 python3 $S/gm.py import-folder   MyGame/ art/ --fps 10
 python3 $S/gm.py extract-strings MyGame/ --langs tr [--apply]
 python3 $S/gm.py build-lang      MyGame/
+python3 $S/gm.py test            MyGame/ [--scenario smoke]        # builds and plays MyGame/tests/*.gml
 python3 $S/check_project.py  MyGame/
 ```
 
@@ -104,8 +111,9 @@ conventions, and reports *Will break / Likely bug / Style* findings. It never ed
 
 Targets GameMaker 2.3 and later (the JSON-based project format), including the 2024+ releases. Because the format
 is read from your own project, it does not depend on a specific IDE version. GameMaker Studio 1.x and 2.2
-projects are not supported. Steam facts in `steam-release` were checked in October 2026; Valve's rules change, so
-the skill re-checks them when web search is available.
+projects are not supported. `gm.py test` needs an installed GameMaker runtime and a signed-in licence; it has been
+run on macOS, while the Windows path is written but not yet tested. Steam facts in `steam-release` were checked in
+October 2026; Valve's rules change, so the skill re-checks them when web search is available.
 
 ## License
 

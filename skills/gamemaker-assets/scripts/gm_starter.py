@@ -1,7 +1,7 @@
 """Starter kit and drop-in systems for gm.py.
 
   starter     <project> [--genre topdown|platformer] [--prefix kit_] [--folder F]
-  add-system  <project> input juice save level camera fade [--prefix ...] [--folder F]
+  add-system  <project> input juice save level camera fade horde [--prefix ...] [--folder F]
 
 Everything is cloned from the project's own templates (see gm.py); GML comes from ./starter/.
 """
@@ -25,7 +25,9 @@ SYSTEMS = {
                "needs": []},
     "camera": {"scripts": [], "objects": [("obj_camera", ["Create", "EndStep", "CleanUp"], None, True)],
                "needs": ["juice", "level"]},
+    "horde":  {"scripts": ["scr_horde"], "objects": [], "needs": []},
 }
+STARTER_SYSTEMS = ["input", "juice", "save", "level", "fade", "camera"]   # what the playable starter installs
 STARTER_OBJECTS = [
     ("obj_wall", [], "spr_wall", False),
     ("obj_player", ["Create", "Step", "Draw"], "spr_player", False),
@@ -34,11 +36,6 @@ STARTER_OBJECTS = [
 EVENT_FILE = {"Create": "Create", "Step": "Step", "Draw": "Draw", "DrawGUI": "DrawGUI", "EndStep": "EndStep",
               "BeginStep": "BeginStep", "RoomStart": "RoomStart", "AsyncSystem": "AsyncSystem",
               "CleanUp": "CleanUp"}
-KIT_FUNCTIONS = ["input_init", "input_axis", "input_pressed", "input_held", "input_any_pressed",
-                 "input_pad_connected", "input_pad_lost", "juice_init", "juice_cleanup", "juice_shake",
-                 "juice_hitstop", "juice_burst", "juice_text", "sfx", "juice_big_hit", "save_struct",
-                 "load_struct", "settings_save", "settings_load", "level_legend_set", "level_build",
-                 "level_build_for_room", "fade_to_room"]
 
 LEVELS = {
     "topdown": [
@@ -150,9 +147,10 @@ def _install(p, systems, with_game, genre, prefix, folder):
     if clashes:
         raise Refused("these names already exist in the project: %s. Run again with --prefix (for example "
                       "--prefix kit_) or add only the systems you are missing." % ", ".join(clashes))
-    fclash = sorted(set(KIT_FUNCTIONS) & _existing_functions(p))
+    ours = {f for s in scripts for f in re.findall(r"^function\s+([A-Za-z_]\w*)", _read("scripts/%s.gml" % s), re.M)}
+    fclash = sorted(ours & _existing_functions(p))
     if fclash:
-        raise Refused("the project already defines functions with the kit's names: %s. Install only the "
+        raise Refused("the project already defines functions with the same names: %s. Install only the "
                       "systems you do not have yet." % ", ".join(fclash))
 
     if sprites:
@@ -197,7 +195,7 @@ def _legend_code(with_game, genre):
 
 
 def cmd_starter(p, args):
-    names = _install(p, list(SYSTEMS), True, args.genre, args.prefix or "", args.folder)
+    names = _install(p, STARTER_SYSTEMS, True, args.genre, args.prefix or "", args.folder)
     game = (args.prefix or "") + "obj_game"
     print("starter kit (%s): %s" % (args.genre, ", ".join(names)))
     print("ONE manual step: in the IDE, drag %s into your first room (any layer). Then run the game:" % game)
@@ -211,6 +209,8 @@ def cmd_add_system(p, args):
         print("note: call input_init(<players>) once, e.g. in your controller's Create")
     if any(s in args.systems for s in ("juice", "camera")):
         print("note: call juice_init() once in your controller's Create (camera shake reads its values)")
+    if "horde" in args.systems:
+        print("note: usage is at the top of scr_horde; the gm-hordes skill explains the settings")
     if any(s in args.systems for s in ("level", "camera")):
         print("note: call level_build_for_room() in your controller's Room Start; for the camera, create it "
               "there too and run: with (obj_camera) camera_setup();")

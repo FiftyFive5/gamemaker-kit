@@ -59,5 +59,8 @@ which one within a minute.
   assigned after creation (trap 4).
 - Read the full error message: the `gml_Object_<obj>_<Event>_<n> (line N)` part names the file and line.
 
+For numbers you can repeat, script the slow moment as a scenario and measure it with `gm-autotest`. For crowds of
+enemies, see `gm-hordes`.
+
 Report findings to the user as: measured cause → change → expected effect → how to verify (e.g. "fps_real in
 the 3-minute round should stay above 200 instead of dropping to 60").
